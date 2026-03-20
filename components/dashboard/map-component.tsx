@@ -62,12 +62,10 @@ const mapTiles = {
 }
 
 function getSentimentColor(sentiment: number): string {
-  if (sentiment >= 0.8) return "#22c55e" // bright green
-  if (sentiment >= 0.7) return "#4ade80" // green
-  if (sentiment >= 0.6) return "#84cc16" // lime
-  if (sentiment >= 0.5) return "#eab308" // yellow  
-  if (sentiment >= 0.4) return "#f97316" // orange
-  return "#ef4444" // red
+  if (sentiment >= 0.7) return "#4d9e5f" // chart-1 green (oklch 0.65 0.18 145)
+  if (sentiment >= 0.5) return "#c9a035" // chart-2 yellow (oklch 0.65 0.18 85)
+  if (sentiment >= 0.4) return "#c97835" // chart-5 orange (oklch 0.65 0.2 45)
+  return "#c95a5a" // chart-3 red (oklch 0.65 0.22 25)
 }
 
 function getSentimentIntensity(sentiment: number): number {
@@ -93,9 +91,9 @@ function getTrendIcon(trend: "up" | "down" | "stable"): string {
 
 function getTrendColor(trend: "up" | "down" | "stable"): string {
   switch (trend) {
-    case "up": return "#22c55e"
-    case "down": return "#ef4444"
-    default: return "#eab308"
+    case "up": return "#4d9e5f" // chart-1 green
+    case "down": return "#c95a5a" // chart-3 red
+    default: return "#c9a035" // chart-2 yellow
   }
 }
 
@@ -192,7 +190,7 @@ export default function MapComponent({ selectedCategory, mapStyle, onBoothSelect
           </div>
           <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
             <span style="color: #666; font-size: 11px;">Active Issues</span>
-            <span style="font-weight: 600; font-size: 12px; color: ${booth.issues > 8 ? '#ef4444' : '#1a1f35'};">${booth.issues}</span>
+            <span style="font-weight: 600; font-size: 12px; color: ${booth.issues > 8 ? '#c95a5a' : '#1a1f35'};">${booth.issues}</span>
           </div>
           <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
             <span style="color: #666; font-size: 11px;">Feedback</span>
@@ -220,7 +218,7 @@ export default function MapComponent({ selectedCategory, mapStyle, onBoothSelect
               <div style="font-size: 10px; color: #666;">Sentiment</div>
             </div>
             <div style="background: #f5f5f5; padding: 8px; border-radius: 6px; text-align: center;">
-              <div style="font-size: 20px; font-weight: bold; color: ${booth.issues > 8 ? '#ef4444' : '#1a1f35'};">${booth.issues}</div>
+              <div style="font-size: 20px; font-weight: bold; color: ${booth.issues > 8 ? '#c95a5a' : '#1a1f35'};">${booth.issues}</div>
               <div style="font-size: 10px; color: #666;">Active Issues</div>
             </div>
           </div>
@@ -255,7 +253,7 @@ export default function MapComponent({ selectedCategory, mapStyle, onBoothSelect
             </div>
           </div>
           
-          <button onclick="window.dispatchEvent(new CustomEvent('boothSelect', {detail: ${booth.id}}))" style="width: 100%; padding: 10px; background: linear-gradient(135deg, #d4a73a 0%, #f4c842 100%); color: #1a1f35; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+          <button onclick="window.dispatchEvent(new CustomEvent('boothSelect', {detail: ${booth.id}}))" style="width: 100%; padding: 10px; background: #c9a035; color: #1a1f35; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
             View Full Analysis
           </button>
         </div>

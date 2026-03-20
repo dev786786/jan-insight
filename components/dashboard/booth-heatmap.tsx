@@ -43,11 +43,11 @@ interface BoothHeatmapProps {
 }
 
 const issueCategories = [
-  { label: "Water Supply", color: "bg-blue-500", count: 42 },
-  { label: "Drainage", color: "bg-amber-500", count: 38 },
-  { label: "Roads", color: "bg-red-500", count: 27 },
-  { label: "Electricity", color: "bg-yellow-500", count: 19 },
-  { label: "Sanitation", color: "bg-green-500", count: 15 },
+  { label: "Water Supply", color: "bg-chart-4", count: 42 },
+  { label: "Drainage", color: "bg-chart-5", count: 38 },
+  { label: "Roads", color: "bg-chart-3", count: 27 },
+  { label: "Electricity", color: "bg-chart-2", count: 19 },
+  { label: "Sanitation", color: "bg-chart-1", count: 15 },
 ]
 
 const mapStyles = [
@@ -181,7 +181,7 @@ export function BoothHeatmap({ fullscreen = false }: BoothHeatmapProps) {
           <div className="absolute bottom-4 left-4 z-[1000] rounded-lg bg-card/95 p-3 shadow-lg backdrop-blur border border-border">
             <p className="mb-2 text-xs font-semibold text-card-foreground">Sentiment Score</p>
             <div className="flex items-center gap-1">
-              <div className="h-3 w-16 rounded-sm bg-gradient-to-r from-red-500 via-yellow-500 to-green-500" />
+              <div className="h-3 w-16 rounded-sm bg-gradient-to-r from-chart-3 via-chart-2 to-chart-1" />
             </div>
             <div className="mt-1 flex justify-between text-[10px] text-muted-foreground">
               <span>Negative</span>
